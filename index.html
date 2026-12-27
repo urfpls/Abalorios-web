@@ -42,6 +42,7 @@ aside{border:1px solid #8a755a;border-top:8px double var(--bordo)}
 .c2{background:#cfc0a0;color:var(--tinta)}.c2 h3{color:var(--azul);text-shadow:2px 2px 0 var(--bordo)}
 .combo .precio{position:absolute;right:.6rem;top:2rem;width:8rem;height:8rem;display:grid;place-items:center;text-align:center;padding:1.8rem;line-height:1.1;font-family:'Young Serif',serif;color:#33261d;clip-path:polygon(50% 0,58% 25%,79% 8%,74% 33%,100% 32%,79% 50%,98% 70%,72% 67%,76% 94%,57% 75%,47% 100%,40% 75%,18% 90%,26% 66%,0 66%,21% 49%,3% 27%,28% 33%,24% 7%,43% 25%)}
 .combo button{align-self:start;background:var(--ficha);color:var(--tinta)}
+.sugerencia{background:var(--mostaza);color:#33261d;padding:.2rem .8rem .8rem;margin-top:.6rem}
 </style></head><body>
 <header><img src="fotos/logo.png" alt="" onerror="this.remove()"><h1>Abalorios</h1><p>Utilería para audiovisuales y eventos. Objetos domésticos y vintage en alquiler, en Córdoba capital. Elegí lo que necesitás, calculá el presupuesto y consultanos.</p></header>
 <main><div id="catalogo"><p id="aviso">Cargando catálogo…</p>
@@ -130,6 +131,41 @@ function ficha(p, i) {
   <span class="precio">${pesos(p.precio)} por día</span>
   <button data-i="${i}" data-d="1" ${p.ok ? "" : "disabled"}>${p.ok ? (p.combo ? "Elegir y armar" : "Agregar") : "No disponible"}</button></article>`;
 }
+function sugerir(P, cant, sel, d, zona, historia, A) {
+  const hoy = calcular(sel, d, zona, historia, A).total;
+  let ahorro = null, falta = null;
+  P.forEach((combo, c) => {
+    if (!combo.combo || !combo.ok) return;
+    const usa = {}, faltantes = []; let cubierto = 0, extra = 0;
+    for (const t of ["chico", "mediano", "grande"]) {
+      let cupo = num(combo[t + "s"]);
+      const aptos = P.map((p, i) => [p, i]).filter(([p, i]) => !p.combo && cant[i] && p.categoria.toLowerCase() === t && (/^si$/i.test(combo.especiales) || p.tipo.toLowerCase() !== "especial")).sort((a, b) => b[0].precio - a[0].precio);
+      for (const [p, i] of aptos) { const n = Math.min(cupo, cant[i]); if (n) { usa[i] = n; cupo -= n; cubierto += n * p.precio; } }
+      if (cupo) { faltantes.push(`${cupo} ${t}${cupo > 1 ? "s" : ""}`); extra += cupo * num(A[t + "_comun"]); }
+    }
+    const cuantos = faltantes.reduce((x, f) => x + parseInt(f), 0);
+    if (!Object.keys(usa).length) return;
+    if (!cuantos) {
+      const nuevo = sel.map(x => x.c ? x : { ...x, cant: x.cant - (usa[x.i] || 0) }).concat({ precio: combo.precio, cant: 1, envio: combo.envio });
+      const gana = hoy - calcular(nuevo, d, zona, historia, A).total;
+      if (gana > 0 && (!ahorro || gana > ahorro.gana)) ahorro = { c, usa, gana, nombre: combo.nombre };
+    } else if (cuantos <= 2) {
+      const mas = combo.precio - cubierto;
+      if (mas < extra && (!falta || mas < falta.mas)) falta = { mas, nombre: combo.nombre, texto: faltantes.join(" y ") };
+    }
+  });
+  return { ahorro, falta };
+}
+let propuesta = null;
+// Valores por defecto; la pestaña ajustes los reemplaza
+function espacio(P, sel, A) {
+  const v = (k, def) => { const n = parseFloat(String(A[k] || "").replace(",", ".")); return isNaN(n) ? def : n; };
+  const pts = { chico: v("puntos_chico", .25), mediano: v("puntos_mediano", .5), grande: v("puntos_grande", 1) };
+  const total = sel.reduce((s, x) => s + (x.c
+    ? Object.keys(pts).reduce((t, k) => t + num(P[x.c.i][k + "s"]) * pts[k], 0)
+    : x.cant * (pts[String(x.categoria).toLowerCase()] || 0)), 0);
+  return total >= v("capacidad_auto", 10) ? "Envío sujeto a confirmación" : total > v("aviso_espacio", 7) ? "Tu pedido ocupa bastante espacio en el vehículo" : "";
+}
 function pintar() {
   const d = duracion($("desde").value, $("hasta").value), zona = $("zona").value;
   const sueltos = P.map((p, i) => ({ ...p, i, cant: cant[i] || 0 })).filter(p => p.cant);
@@ -149,16 +185,26 @@ function pintar() {
     + "<hr>" + filas.map(f => `<div class="linea"><span>${f[0]}</span><span>${f[1]}</span></div>`).join("")
     + `<div class="linea total"><span>Total estimado</span><span>${total}</span></div>`
     + (sel.length && !r.alcanza ? `<p><small>Los descuentos aplican desde ${pesos(num(A.minimo_descuento))} de alquiler.</small></p>` : "");
+  const g = sugerir(P, cant, sel, d, zona, $("historia").checked, A);
+  propuesta = g.ahorro;
+  if (g.ahorro) $("resumen").innerHTML += `<div class="sugerencia"><p>Con ${esc(g.ahorro.nombre)} ahorrás <strong>${pesos(g.ahorro.gana)}</strong> con los mismos objetos.</p><button data-aplicar="1">Usar el combo</button></div>`;
+  else if (g.falta) $("resumen").innerHTML += `<div class="sugerencia"><p>Te falta elegir ${esc(g.falta.texto)} para armar ${esc(g.falta.nombre)}${g.falta.mas > 0 ? `: serían ${pesos(g.falta.mas)} más por día` : " y pagar menos"}.</p></div>`;
+  const carga = zona === "retiro" ? "" : espacio(P, sel, A);
+  if (carga) $("resumen").innerHTML += `<div class="sugerencia"><p><strong>${carga}.</strong> Abalorios confirma el traslado; no se suma un adicional automático.</p></div>`;
   $("barra").textContent = `Ver presupuesto: ${total}`;
   const f = s => s.split("-").reverse().join("/");
   texto = ["Hola Abalorios, quiero consultar:", ...sel.flatMap(p => [`- ${p.cant} × ${p.nombre}`, ...(p.c ? contenido(p.c).map(x => "    " + x) : [])]),
     `Retiro: ${f($("desde").value)} | Devolución: ${f($("hasta").value)}`,
-    `Entrega: ${$("zona").selectedOptions[0].text}`, ...filas.map(x => x.join(": ")), `Total estimado: ${total}`, "Sujeto a confirmación de disponibilidad."].join("\n");
+    `Entrega: ${$("zona").selectedOptions[0].text}`, ...filas.map(x => x.join(": ")), `Total estimado: ${total}`, "Sujeto a confirmación de disponibilidad.", ...(carga ? [`Nota de envío: ${carga}.`] : [])].join("\n");
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
-  const { i, o, d, editar, borrar } = b.dataset;
-  if (o !== undefined) { const c = armados[activo]; c.items[o] = (c.items[o] || 0) + +d; armador(); }
+  const { i, o, d, editar, borrar, aplicar } = b.dataset;
+  if (aplicar && propuesta) {
+    for (const [k, n] of Object.entries(propuesta.usa)) cant[k] -= n;
+    armados.push({ i: propuesta.c, items: { ...propuesta.usa } });
+  }
+  else if (o !== undefined) { const c = armados[activo]; c.items[o] = (c.items[o] || 0) + +d; armador(); }
   else if (borrar !== undefined) armados.splice(borrar, 1);
   else if (editar !== undefined) { activo = +editar; armador(); $("armar").showModal(); }
   else if (i !== undefined && P[i].combo) { activo = armados.push({ i: +i, items: {} }) - 1; armador(); $("armar").showModal(); }
