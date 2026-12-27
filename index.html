@@ -1,0 +1,198 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abalorios · Alquiler de utilería y objetos vintage</title>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#f3ead7;--ficha:#fffaf0;--tinta:#3f1d1d;--verde:#4a2020;--bordo:#c4262b;--mostaza:#f2cc45;--rojo:#ff3838}
+*{box-sizing:border-box}body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.5 Karla,sans-serif}
+h1,h2,h3{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.15;margin:0 0 .4em}
+header{background:var(--rojo);border-bottom:10px solid var(--mostaza);color:#fff;padding:2.5rem max(1rem,calc(50% - 35rem))}
+h1{font:400 clamp(3rem,13vw,7rem)/1.1 'Young Serif',Georgia,serif;margin:0}header img{width:5rem;height:5rem;border-radius:50%;object-fit:cover}nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}nav a{background:var(--verde);color:#fff;padding:.35rem .8rem;border-radius:2rem;text-decoration:none;font-weight:700}h2{color:var(--bordo);scroll-margin-top:1rem}header p{max-width:36rem}
+a{color:inherit}main{max-width:72rem;margin:auto;padding:1.5rem 1rem;display:grid;gap:2rem}
+@media(min-width:850px){main{grid-template-columns:1fr 21rem}aside{position:sticky;top:1rem;align-self:start;max-height:95vh;overflow:auto}}
+.grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:1rem;margin-bottom:2rem}
+article{background:var(--ficha);padding:.6rem;display:flex;flex-direction:column;gap:.3rem}
+.foto{aspect-ratio:4/5;background:#cfcabb;display:grid;place-items:center;overflow:hidden}.foto img{width:100%;height:100%;object-fit:cover}
+article h3{font-size:1.05rem;margin:0}article p{margin:0;font-size:.9rem}
+.precio{align-self:start;background:var(--mostaza);padding:.1rem .6rem .1rem 1.3rem;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%);font-weight:700}
+button,select,input[type=date]{font:inherit;padding:.55rem;border:1px solid var(--verde);background:var(--ficha);color:inherit;max-width:100%}
+button{cursor:pointer;font-weight:700}article button{margin-top:auto}button:disabled{opacity:.45;cursor:default}
+.principal{background:var(--bordo);border-color:var(--bordo);color:#fff;width:100%;margin-bottom:.5rem}
+aside{background:var(--ficha);padding:1rem;border-top:6px solid var(--bordo)}
+label{display:block;margin:.6rem 0}label input[type=date],label select{width:100%}
+.linea{display:flex;justify-content:space-between;gap:.5rem;margin:.3rem 0;align-items:center}.linea button{padding:0 .6rem}
+.total{font-size:1.4rem;font-family:'Young Serif',serif}
+#barra{position:fixed;bottom:0;left:0;right:0;background:var(--bordo);color:#fff;padding:.8rem;text-align:center}
+@media(min-width:850px){#barra{display:none}}footer{padding:1rem 1rem 5rem;text-align:center}
+dialog{width:min(46rem,94vw);max-height:90vh;border:0;border-top:6px solid var(--bordo);background:var(--papel);color:inherit;padding:1rem}
+/* Revista gastada */
+:root{--papel:#e5dac0;--ficha:#efe7d2;--tinta:#33261d;--verde:#4b3a2c;--bordo:#9c3d32;--mostaza:#c59a3d;--azul:#34506f}
+body{background:var(--papel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+header{background:transparent;color:var(--bordo);text-align:center;border-bottom:6px double var(--tinta);padding:1.5rem 1rem}
+header h1{color:var(--azul);text-shadow:3px 3px 0 var(--bordo)}header p{margin:auto;color:var(--tinta)}
+h2{border-bottom:3px double currentColor;padding-bottom:.2rem}
+nav a{background:none;color:var(--tinta);border-radius:0;border-bottom:2px solid var(--bordo)}
+article{border:1px solid #8a755a;box-shadow:3px 3px 0 #6b513533}.foto img{filter:sepia(.25) saturate(.85)}
+aside{border:1px solid #8a755a;border-top:8px double var(--bordo)}
+#combos{display:block}
+.combo{position:relative;border:0;padding:2.2rem 1.2rem;margin-bottom:6px;min-height:13rem;clip-path:polygon(0 1.2rem,100% 0,100% calc(100% - 1.2rem),0 100%);color:#f4ead3}
+.combo h3{font-size:clamp(2rem,7vw,3rem);max-width:62%;text-shadow:2px 3px 0 #2a1a12}.combo p{max-width:62%}
+.combo .foto{aspect-ratio:16/9;background:none}.combo .foto img{object-fit:contain}
+.c0{background:var(--azul)}.c0 h3{color:#e78a76}
+.c1{background:var(--bordo)}.c1 h3{color:#ecc766}
+.c2{background:#cfc0a0;color:var(--tinta)}.c2 h3{color:var(--azul);text-shadow:2px 2px 0 var(--bordo)}
+.combo .precio{position:absolute;right:.6rem;top:2rem;width:8rem;height:8rem;display:grid;place-items:center;text-align:center;padding:1.8rem;line-height:1.1;font-family:'Young Serif',serif;color:#33261d;clip-path:polygon(50% 0,58% 25%,79% 8%,74% 33%,100% 32%,79% 50%,98% 70%,72% 67%,76% 94%,57% 75%,47% 100%,40% 75%,18% 90%,26% 66%,0 66%,21% 49%,3% 27%,28% 33%,24% 7%,43% 25%)}
+.combo button{align-self:start;background:var(--ficha);color:var(--tinta)}
+</style></head><body>
+<header><img src="fotos/logo.png" alt="" onerror="this.remove()"><h1>Abalorios</h1><p>Utilería para audiovisuales y eventos. Objetos domésticos y vintage en alquiler, en Córdoba capital. Elegí lo que necesitás, calculá el presupuesto y consultanos.</p></header>
+<main><div id="catalogo"><p id="aviso">Cargando catálogo…</p>
+<h2>Combos</h2><div class="grilla" id="combos"></div>
+<nav id="nav" aria-label="Secciones"></nav><div id="objetos"></div></div>
+<aside id="presupuesto"><h2>Tu presupuesto</h2>
+<label>Retiro<input type="date" id="desde"></label><label>Devolución<input type="date" id="hasta"></label>
+<p><small>Cada día son 24 horas desde el retiro.</small></p>
+<label>Entrega<select id="zona"><option value="retiro">Retiro en local (Alto Verde)</option><option value="dentro">Envío dentro de Circunvalación</option><option value="fuera">Fuera de Circunvalación, cercano</option><option value="lejos">Zona más lejana</option></select></label>
+<p><small>Si tenés pensado un arreglo diferente a las opciones de la página, podés consultar en Instagram.</small></p>
+<label><input type="checkbox" id="historia"> Voy a publicar una historia etiquetando a Abalorios</label>
+<div id="resumen" aria-live="polite"></div>
+<button class="principal" id="ig">Enviar consulta por Instagram</button><button id="copiar">Copiar presupuesto</button>
+<p id="msg" role="status"></p><textarea id="manual" hidden rows="10" style="width:100%"></textarea>
+<p><small>El presupuesto no reserva objetos. Disponibilidad y reserva quedan sujetas a confirmación.</small></p></aside></main>
+<dialog id="armar"><h2 id="atitulo"></h2><p id="afalta" role="status"></p><div class="grilla" id="aopciones"></div><button class="principal" id="alisto">Listo</button></dialog>
+<a id="barra" href="#presupuesto">Ver presupuesto</a><footer>Abalorios</footer>
+<script src="config.js"></script><script src="ejemplo.js"></script><script src="calc.js"></script>
+<script>
+const $ = id => document.getElementById(id), pesos = n => "$" + n.toLocaleString("es-AR");
+const esc = s => String(s || "").replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+const si = v => !/^no$/i.test(v || "");
+let A = {}, P = [], cant = {}, armados = [], activo = null, texto = "";
+const TAM = ["chico", "mediano", "grande"];
+const usados = i => (cant[i] || 0) + armados.reduce((s, c) => s + (c.items[i] || 0), 0);
+const puestos = (c, t) => Object.entries(c.items).reduce((s, [i, n]) => s + (P[i].categoria.toLowerCase() === t ? n : 0), 0);
+const faltan = c => TAM.map(t => [t, num(P[c.i][t + "s"]) - puestos(c, t)]).filter(x => x[1] > 0);
+const textoFalta = c => faltan(c).map(([t, n]) => `${n} ${t}${n > 1 ? "s" : ""}`).join(", ");
+const contenido = c => Object.entries(c.items).filter(x => x[1]).map(([i, n]) => `${n} × ${P[i].nombre}`);
+function armador() {
+  const c = armados[activo], combo = P[c.i];
+  $("atitulo").textContent = "Armá tu " + combo.nombre;
+  $("afalta").textContent = faltan(c).length ? "Falta elegir: " + textoFalta(c) : "Combo completo.";
+  $("aopciones").innerHTML = P.map((p, i) => {
+    const t = (p.categoria || "").toLowerCase(), cupo = num(combo[t + "s"]), n = c.items[i] || 0;
+    if (p.combo || !p.ok || !cupo || (!/^si$/i.test(combo.especiales) && p.tipo.toLowerCase() === "especial")) return "";
+    return `<article>${imagen(p)}<h3>${esc(p.nombre)}</h3><p>${esc(t)}: ${n} elegidos</p>
+    <div class="linea"><button data-o="${i}" data-d="-1" ${n ? "" : "disabled"} aria-label="Quitar">−</button><button data-o="${i}" data-d="1" ${puestos(c, t) < cupo && usados(i) < p.max ? "" : "disabled"} aria-label="Sumar">+</button></div></article>`;
+  }).join("");
+}
+async function leer(n) {
+  if (!CONFIG[n]) return parseCSV(EJEMPLO[n]);
+  try {
+    const r = await fetch(CONFIG[n]), t = await r.text();
+    if (!r.ok || /^\s*</.test(t)) throw 0;
+    return parseCSV(t);
+  } catch { throw Error(n); }
+}
+const DEV = location.hash === "#dev";
+const EXT = /\.(jpe?g|png|webp)$/i;
+const archivo = p => { const n = p.foto && !/^https:/.test(p.foto) ? p.foto : String(p.id || p.nombre); return EXT.test(n) ? n : n + (p.combo ? ".png" : ".jpg"); };
+function otraFoto(img, combo) {
+  const quedan = img.dataset.alt ? img.dataset.alt.split("|") : [];
+  if (quedan.length) { img.dataset.alt = quedan.slice(1).join("|"); img.src = quedan[0]; }
+  else if (combo && !DEV) img.parentNode.remove(); else img.replaceWith("Sin foto");
+}
+function src(p) {
+  if (!/^https:/.test(p.foto)) return "fotos/" + encodeURIComponent(archivo(p));
+  const id = p.foto.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*?id=)([\w-]+)/);
+  return id ? `https://drive.google.com/thumbnail?id=${id[1]}&sz=w1200` : p.foto;
+}
+const imagen = p => {
+  const local = !/^https:/.test(p.foto), n = local ? p.foto || String(p.id || p.nombre) : "";
+  const lista = !local ? [src(p)] : (EXT.test(n) ? [n] : [".jpg", ".png", ".jpeg", ".JPG", ".PNG", ".JPEG", ".webp"].map(x => n + x)).map(x => "fotos/" + encodeURIComponent(x));
+  return `<div class="foto"><img src="${esc(lista[0])}" data-alt="${esc(lista.slice(1).join("|"))}" alt="${esc(p.nombre)}" onerror="otraFoto(this, ${!!p.combo})"></div>`;
+};
+document.addEventListener("change", async e => {
+  const i = e.target.dataset.foto, file = e.target.files && e.target.files[0]; if (i === undefined || !file) return;
+  const p = P[i];
+  try {
+    const img = await createImageBitmap(file), c = document.createElement("canvas");
+    const k = Math.min(1, 1200 / Math.max(img.width, img.height));
+    c.width = p.combo ? Math.round(img.width * k) : 1000; c.height = p.combo ? Math.round(img.height * k) : 1250;
+    const e2 = p.combo ? k : Math.max(1000 / img.width, 1250 / img.height);
+    c.getContext("2d").drawImage(img, (c.width - img.width * e2) / 2, (c.height - img.height * e2) / 2, img.width * e2, img.height * e2);
+    const url = c.toDataURL(/\.png$/i.test(archivo(p)) ? "image/png" : "image/jpeg", .85);
+    e.target.closest("article").querySelector(".foto").innerHTML = `<img src="${url}" alt="">`;
+    const a = document.createElement("a"); a.href = url; a.download = archivo(p); a.click();
+  } catch { alert("No pude leer esa imagen. Probá con un JPG o PNG."); }
+});
+function ficha(p, i) {
+  return `<article class="${p.combo ? "combo c" + (i % 3) : ""}">${imagen(p)}
+  ${DEV ? `<p><small>${/^https:/.test(p.foto) ? "Usa un enlace: vaciá la celda foto para usar un archivo" : "fotos/" + esc(archivo(p))}</small></p><input type="file" accept="image/*" data-foto="${i}" style="max-width:100%">` : ""}
+  <h3>${esc(p.nombre)}</h3><p>${esc(p.combo ? "Incluye " + p.incluye : p.descripcion)}</p>
+  ${p.combo ? `<p>${p.envio ? "Envío incluido: " + esc(p.envio) + " de Circunvalación" : "Envío aparte"}</p>` : `<p>${esc(p.categoria)}, tarifa ${esc(p.tipo)}</p>`}
+  <span class="precio">${pesos(p.precio)} por día</span>
+  <button data-i="${i}" data-d="1" ${p.ok ? "" : "disabled"}>${p.ok ? (p.combo ? "Elegir y armar" : "Agregar") : "No disponible"}</button></article>`;
+}
+function pintar() {
+  const d = duracion($("desde").value, $("hasta").value), zona = $("zona").value;
+  const sueltos = P.map((p, i) => ({ ...p, i, cant: cant[i] || 0 })).filter(p => p.cant);
+  const sel = [...armados.map((c, k) => ({ ...P[c.i], k, c, cant: 1 })), ...sueltos];
+  const incompleto = armados.some(c => faltan(c).length);
+  $("ig").disabled = $("copiar").disabled = !d || !sel.length || incompleto; $("msg").textContent = ""; $("manual").hidden = true;
+  if (!d) { $("resumen").textContent = "Revisá las fechas: la devolución no puede ser anterior al retiro."; return; }
+  const r = calcular(sel, d, zona, $("historia").checked, A);
+  const envio = r.envio === null ? "Consultar costo de envío" : r.envio ? pesos(r.envio) : r.incluido && zona !== "retiro" ? "Incluido en el combo" : "Sin costo";
+  const filas = [["Duración", d.dias + (d.dias > 1 ? " días" : " día")], ["Alquiler", pesos(r.base)],
+    ...(r.finde ? [["Fin de semana", r.finde + " %"]] : []), ...(r.story ? [["Historia", r.story + " %"]] : []),
+    ["Ahorro", pesos(r.ahorro)], ["Envío", envio]];
+  const total = pesos(r.total) + (r.envio === null ? " + envío" : "");
+  $("resumen").innerHTML = (sel.length ? sel.map(p => p.c
+      ? `<div class="linea"><strong>${esc(p.nombre)}</strong><span><button data-editar="${p.k}">${faltan(p.c).length ? "Completar" : "Cambiar"}</button> <button data-borrar="${p.k}" aria-label="Quitar combo">×</button></span></div><small>${esc(contenido(p.c).join(", "))}${faltan(p.c).length ? " (falta: " + textoFalta(p.c) + ")" : ""}</small>`
+      : `<div class="linea"><span>${p.cant} × ${esc(p.nombre)}</span><span><button data-i="${p.i}" data-d="-1" aria-label="Quitar uno">−</button> <button data-i="${p.i}" data-d="1" aria-label="Sumar uno">+</button></span></div>`).join("") : "<p>Agregá un objeto o un combo para empezar.</p>")
+    + "<hr>" + filas.map(f => `<div class="linea"><span>${f[0]}</span><span>${f[1]}</span></div>`).join("")
+    + `<div class="linea total"><span>Total estimado</span><span>${total}</span></div>`
+    + (sel.length && !r.alcanza ? `<p><small>Los descuentos aplican desde ${pesos(num(A.minimo_descuento))} de alquiler.</small></p>` : "");
+  $("barra").textContent = `Ver presupuesto: ${total}`;
+  const f = s => s.split("-").reverse().join("/");
+  texto = ["Hola Abalorios, quiero consultar:", ...sel.flatMap(p => [`- ${p.cant} × ${p.nombre}`, ...(p.c ? contenido(p.c).map(x => "    " + x) : [])]),
+    `Retiro: ${f($("desde").value)} | Devolución: ${f($("hasta").value)}`,
+    `Entrega: ${$("zona").selectedOptions[0].text}`, ...filas.map(x => x.join(": ")), `Total estimado: ${total}`, "Sujeto a confirmación de disponibilidad."].join("\n");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const { i, o, d, editar, borrar } = b.dataset;
+  if (o !== undefined) { const c = armados[activo]; c.items[o] = (c.items[o] || 0) + +d; armador(); }
+  else if (borrar !== undefined) armados.splice(borrar, 1);
+  else if (editar !== undefined) { activo = +editar; armador(); $("armar").showModal(); }
+  else if (i !== undefined && P[i].combo) { activo = armados.push({ i: +i, items: {} }) - 1; armador(); $("armar").showModal(); }
+  else if (i !== undefined) cant[i] = Math.max(0, (cant[i] || 0) + (+d > 0 && usados(i) >= P[i].max ? 0 : +d));
+  else return;
+  pintar();
+});
+$("alisto").onclick = () => $("armar").close();
+async function copiar(abrir) {
+  const u = (A.instagram_usuario || "").replace("@", "").trim();
+  if (abrir && u) window.open("https://instagram.com/" + encodeURIComponent(u), "_blank");
+  try { await navigator.clipboard.writeText(texto); $("msg").textContent = abrir && !u ? "Copiado. Falta configurar el usuario de Instagram." : "Copiado. Pegalo en un mensaje."; }
+  catch { $("manual").hidden = false; $("manual").value = texto; $("manual").select(); $("msg").textContent = "Copiá este texto manualmente."; }
+}
+$("ig").onclick = () => copiar(true); $("copiar").onclick = () => copiar(false);
+["desde","hasta","zona","historia"].forEach(id => $(id).onchange = pintar);
+const iso = d => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+$("desde").value = $("desde").min = $("hasta").min = iso(new Date()); $("hasta").value = iso(new Date(Date.now() + 864e5));
+(async () => {
+  try {
+    const [o, c, a, sec] = await Promise.all(["objetos", "combos", "ajustes", "secciones"].map(leer));
+    const norm = x => String(x || "").trim().toLowerCase();
+    const ocultas = sec.filter(x => !si(x.visible)).map(x => norm(x.nombre));
+    const visibles = sec.filter(x => si(x.visible)).map(x => x.nombre);
+    const obj = o.filter(x => !ocultas.includes(norm(x.seccion))).map(x => ({ ...x, seccion: visibles.find(n => norm(n) === norm(x.seccion)) || "Otros" }));
+    A = Object.fromEntries(a.map(x => [x.clave, x.valor]));
+    P = [...c.map(x => ({ ...x, combo: true, precio: num(x.precio), max: 99, envio: /^no$/i.test(x.envio_incluido) ? "" : x.envio_incluido, ok: si(x.disponible) })),
+         ...obj.map(x => ({ ...x, precio: precioObjeto(x, A), ok: si(x.disponible), max: num(x.stock) || 1 }))];
+    $("combos").innerHTML = P.map((p, i) => p.combo ? ficha(p, i) : "").join("");
+    const grupos = [...visibles, "Otros"].filter(n => P.some(p => p.seccion === n));
+    $("nav").innerHTML = grupos.map((n, k) => `<a href="#s${k}">${esc(n)}</a>`).join("");
+    $("objetos").innerHTML = grupos.map((n, k) => `<h2 id="s${k}">${esc(n)}</h2><div class="grilla">${P.map((p, i) => p.seccion === n ? ficha(p, i) : "").join("")}</div>`).join("");
+    $("aviso").textContent = DEV ? "Modo dev: elegí una imagen, se descarga con el nombre correcto. Guardala en la carpeta fotos." : CONFIG.objetos ? "" : "Vista de ejemplo: estos objetos no son del inventario real.";
+    pintar();
+  } catch (e) { $("aviso").textContent = `No se pudo cargar el catálogo (pestaña o dato con problema: ${e.message}). Recargá la página en unos minutos.`; }
+})();
+</script></body></html>
