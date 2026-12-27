@@ -190,7 +190,7 @@ function pintar() {
   if (g.ahorro) $("resumen").innerHTML += `<div class="sugerencia"><p>Con ${esc(g.ahorro.nombre)} ahorrás <strong>${pesos(g.ahorro.gana)}</strong> con los mismos objetos.</p><button data-aplicar="1">Usar el combo</button></div>`;
   else if (g.falta) $("resumen").innerHTML += `<div class="sugerencia"><p>Te falta elegir ${esc(g.falta.texto)} para armar ${esc(g.falta.nombre)}${g.falta.mas > 0 ? `: serían ${pesos(g.falta.mas)} más por día` : " y pagar menos"}.</p></div>`;
   const carga = zona === "retiro" ? "" : espacio(P, sel, A);
-  if (carga) $("resumen").innerHTML += `<div class="sugerencia"><p><strong>${carga}.</strong> Abalorios confirma el traslado; no se suma un adicional automático.</p></div>`;
+  if (carga) $("resumen").innerHTML += `<div class="sugerencia"><p>${carga.startsWith("Envío") ? "<strong>" + carga + ".</strong> " : ""}Tu pedido ocupa bastante espacio; es posible que necesite más de un envío para completarse. Consultá con nuestro equipo a través de Instagram para confirmar las condiciones de traslado.</p></div>`;
   $("barra").textContent = `Ver presupuesto: ${total}`;
   const f = s => s.split("-").reverse().join("/");
   texto = ["Hola Abalorios, quiero consultar:", ...sel.flatMap(p => [`- ${p.cant} × ${p.nombre}`, ...(p.c ? contenido(p.c).map(x => "    " + x) : [])]),
