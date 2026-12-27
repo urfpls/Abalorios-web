@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384">
+  <filter id="papel" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".73" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 2.7 0 -.86
+                           0 0 2.7 0 -.89
+                           0 0 2.7 0 -.94
+                           0 0 0 0 .22" result="grano"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".18 .26" numOctaves="4" seed="12" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 .94
+                           0 0 0 0 .87
+                           0 0 0 0 .73
+                           0 0 5.2 0 -3.7"/>
+    <feComposite in2="grano" operator="over"/>
+  </filter>
+  <rect width="100%" height="100%" filter="url(#papel)"/>
+</svg>

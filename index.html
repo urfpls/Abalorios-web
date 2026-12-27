@@ -1,52 +1,65 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Abalorios · Alquiler de utilería y objetos vintage</title>
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Fraunces:ital,wght@0,700;0,900;1,600&family=Karla:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--papel:#f3ead7;--ficha:#fffaf0;--tinta:#3f1d1d;--verde:#4a2020;--bordo:#c4262b;--mostaza:#f2cc45;--rojo:#ff3838}
 *{box-sizing:border-box}body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.5 Karla,sans-serif}
-h1,h2,h3{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.15;margin:0 0 .4em}
-header{background:var(--rojo);border-bottom:10px solid var(--mostaza);color:#fff;padding:2.5rem max(1rem,calc(50% - 35rem))}
-h1{font:400 clamp(3rem,13vw,7rem)/1.1 'Young Serif',Georgia,serif;margin:0}header img{width:5rem;height:5rem;border-radius:50%;object-fit:cover}nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}nav a{background:var(--verde);color:#fff;padding:.35rem .8rem;border-radius:2rem;text-decoration:none;font-weight:700}h2{color:var(--bordo);scroll-margin-top:1rem}header p{max-width:36rem}
-a{color:inherit}main{max-width:72rem;margin:auto;padding:1.5rem 1rem;display:grid;gap:2rem}
-@media(min-width:850px){main{grid-template-columns:1fr 21rem}aside{position:sticky;top:1rem;align-self:start;max-height:95vh;overflow:auto}}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.15;margin:0 0 .4em}
+nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}nav a{color:inherit;padding:.35rem .8rem;text-decoration:none;font-weight:700}h2{color:var(--bordo);scroll-margin-top:1rem}
+a{color:inherit}main{display:grid}
 .grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:1rem;margin-bottom:2rem}
 article{background:var(--ficha);padding:.6rem;display:flex;flex-direction:column;gap:.3rem}
 .foto{aspect-ratio:4/5;background:#cfcabb;display:grid;place-items:center;overflow:hidden}.foto img{width:100%;height:100%;object-fit:cover}
 article h3{font-size:1.05rem;margin:0}article p{margin:0;font-size:.9rem}
-.precio{align-self:start;background:var(--mostaza);padding:.1rem .6rem .1rem 1.3rem;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%);font-weight:700}
+.precio{font-weight:700}
 button,select,input[type=date]{font:inherit;padding:.55rem;border:1px solid var(--verde);background:var(--ficha);color:inherit;max-width:100%}
 button{cursor:pointer;font-weight:700}article button{margin-top:auto}button:disabled{opacity:.45;cursor:default}
 .principal{background:var(--bordo);border-color:var(--bordo);color:#fff;width:100%;margin-bottom:.5rem}
 aside{background:var(--ficha);padding:1rem;border-top:6px solid var(--bordo)}
 label{display:block;margin:.6rem 0}label input[type=date],label select{width:100%}
 .linea{display:flex;justify-content:space-between;gap:.5rem;margin:.3rem 0;align-items:center}.linea button{padding:0 .6rem}
-.total{font-size:1.4rem;font-family:'Young Serif',serif}
+.total{font-size:1.4rem;font-family:Fraunces,serif}
 #barra{position:fixed;bottom:0;left:0;right:0;background:var(--bordo);color:#fff;padding:.8rem;text-align:center}
-@media(min-width:850px){#barra{display:none}}footer{padding:1rem 1rem 5rem;text-align:center}
+footer{padding:1rem 1rem 5rem;text-align:center}
 dialog{width:min(46rem,94vw);max-height:90vh;border:0;border-top:6px solid var(--bordo);background:var(--papel);color:inherit;padding:1rem}
-/* Revista gastada */
-:root{--papel:#e5dac0;--ficha:#efe7d2;--tinta:#33261d;--verde:#4b3a2c;--bordo:#9c3d32;--mostaza:#c59a3d;--azul:#34506f}
-body{background:var(--papel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-header{background:transparent;color:var(--bordo);text-align:center;border-bottom:6px double var(--tinta);padding:1.5rem 1rem}
-header h1{color:var(--azul);text-shadow:3px 3px 0 var(--bordo)}header p{margin:auto;color:var(--tinta)}
 h2{border-bottom:3px double currentColor;padding-bottom:.2rem}
-nav a{background:none;color:var(--tinta);border-radius:0;border-bottom:2px solid var(--bordo)}
-article{border:1px solid #8a755a;box-shadow:3px 3px 0 #6b513533}.foto img{filter:sepia(.25) saturate(.85)}
-aside{border:1px solid #8a755a;border-top:8px double var(--bordo)}
-#combos{display:block}
-.combo{position:relative;border:0;padding:2.2rem 1.2rem;margin-bottom:6px;min-height:13rem;clip-path:polygon(0 1.2rem,100% 0,100% calc(100% - 1.2rem),0 100%);color:#f4ead3}
-.combo h3{font-size:clamp(2rem,7vw,3rem);max-width:62%;text-shadow:2px 3px 0 #2a1a12}.combo p{max-width:62%}
-.combo .foto{aspect-ratio:16/9;background:none}.combo .foto img{object-fit:contain}
-.c0{background:var(--azul)}.c0 h3{color:#e78a76}
-.c1{background:var(--bordo)}.c1 h3{color:#ecc766}
-.c2{background:#cfc0a0;color:var(--tinta)}.c2 h3{color:var(--azul);text-shadow:2px 2px 0 var(--bordo)}
-.combo .precio{position:absolute;right:.6rem;top:2rem;width:8rem;height:8rem;display:grid;place-items:center;text-align:center;padding:1.8rem;line-height:1.1;font-family:'Young Serif',serif;color:#33261d;clip-path:polygon(50% 0,58% 25%,79% 8%,74% 33%,100% 32%,79% 50%,98% 70%,72% 67%,76% 94%,57% 75%,47% 100%,40% 75%,18% 90%,26% 66%,0 66%,21% 49%,3% 27%,28% 33%,24% 7%,43% 25%)}
-.combo button{align-self:start;background:var(--ficha);color:var(--tinta)}
 .sugerencia{background:var(--mostaza);color:#33261d;padding:.2rem .8rem .8rem;margin-top:.6rem}
-</style></head><body>
-<header><img src="fotos/logo.png" alt="" onerror="this.remove()"><h1>Abalorios</h1><p>Utilería para audiovisuales y eventos. Objetos domésticos y vintage en alquiler, en Córdoba capital. Elegí lo que necesitás, calculá el presupuesto y consultanos.</p></header>
+</style>
+<link rel="stylesheet" href="revista.css">
+</head><body>
+<header class="portada">
+  <div class="edicion">
+    <span>Córdoba, Argentina</span>
+    <span>Catálogo de alquiler</span>
+    <span>Edición N.º 01</span>
+  </div>
+  <div class="tapa">
+    <div class="titulares">
+      <h1>Abalorios</h1>
+      <p>Utilería para audiovisuales y eventos</p>
+      <nav aria-label="Principal">
+        <a href="#indice">Ver catálogo <span aria-hidden="true">↓</span></a>
+        <a href="#ofertas">Combos</a>
+        <a href="#presupuesto">Tu presupuesto</a>
+      </nav>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <div class="recorte reloj"><img src="fotos/CU08.jpg" alt=""></div>
+      <div class="recorte maquina"><img src="fotos/OF05.jpg" alt=""></div>
+      <div class="recorte telefono"><img src="fotos/OF01.jpg" alt=""></div>
+      <svg class="destellos" viewBox="0 0 100 100">
+        <path d="M36 2Q36 36 68 39Q36 41 34 78Q32 44 3 40Q33 36 36 2M76 56Q77 72 94 75Q78 75 76 95Q75 76 58 75Q75 73 76 56"/>
+      </svg>
+      <span class="nota">¡De época!
+        <svg viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M96 47C68 62 18 50 10 8M7 27 9 5l17 14"/>
+        </svg>
+      </span>
+    </div>
+  </div>
+</header>
 <main><div id="catalogo"><p id="aviso">Cargando catálogo…</p>
-<h2>Combos</h2><div class="grilla" id="combos"></div>
+<h2 class="titulo-seccion" id="ofertas">Combos</h2><div class="grilla" id="combos"></div>
+<h2 class="titulo-seccion" id="indice">Catálogo</h2>
 <nav id="nav" aria-label="Secciones"></nav><div id="objetos"></div></div>
 <aside id="presupuesto"><h2>Tu presupuesto</h2>
 <label>Retiro<input type="date" id="desde"></label><label>Devolución<input type="date" id="hasta"></label>
@@ -107,7 +120,7 @@ function src(p) {
 const imagen = p => {
   const local = !/^https:/.test(p.foto), n = local ? p.foto || String(p.id || p.nombre) : "";
   const lista = !local ? [src(p)] : (EXT.test(n) ? [n] : [".jpg", ".png", ".jpeg", ".JPG", ".PNG", ".JPEG", ".webp"].map(x => n + x)).map(x => "fotos/" + encodeURIComponent(x));
-  return `<div class="foto"><img src="${esc(lista[0])}" data-alt="${esc(lista.slice(1).join("|"))}" alt="${esc(p.nombre)}" onerror="otraFoto(this, ${!!p.combo})"></div>`;
+  return `<div class="foto"><img src="${esc(lista[0])}" data-alt="${esc(lista.slice(1).join("|"))}" alt="${esc(p.nombre)}" onload="this.classList.add('cargada')" onerror="otraFoto(this, ${!!p.combo})"></div>`;
 };
 document.addEventListener("change", async e => {
   const i = e.target.dataset.foto, file = e.target.files && e.target.files[0]; if (i === undefined || !file) return;
@@ -119,16 +132,28 @@ document.addEventListener("change", async e => {
     const e2 = p.combo ? k : Math.max(1000 / img.width, 1250 / img.height);
     c.getContext("2d").drawImage(img, (c.width - img.width * e2) / 2, (c.height - img.height * e2) / 2, img.width * e2, img.height * e2);
     const url = c.toDataURL(/\.png$/i.test(archivo(p)) ? "image/png" : "image/jpeg", .85);
-    e.target.closest("article").querySelector(".foto").innerHTML = `<img src="${url}" alt="">`;
+    e.target.closest("article").querySelector(".foto").innerHTML = `<img class="cargada" src="${url}" alt="">`;
     const a = document.createElement("a"); a.href = url; a.download = archivo(p); a.click();
   } catch { alert("No pude leer esa imagen. Probá con un JPG o PNG."); }
 });
+const recortes = {
+  chico: { clase: "latas", foto: "CN04.jpg", alt: "Latas de cocina" },
+  mediano: { clase: "calculadora", foto: "OF04.jpg", alt: "Calculadora impresora" },
+  grande: { clase: "televisor", foto: "TV01.jpg", alt: "Televisor de tubo" }
+};
+
 function ficha(p, i) {
-  return `<article class="${p.combo ? "combo c" + (i % 3) : ""}">${imagen(p)}
+  const nombre = p.combo ? esc(p.nombre).replace(/^Combo\s+/i, "<span>Combo</span> ") : esc(p.nombre);
+  const tam = p.nombre?.trim().toLowerCase().replace(/^combo\s+/, "");
+  const recorte = p.combo && Object.hasOwn(recortes, tam) ? recortes[tam] : null;
+  const precio = `<span class="precio"><span>${pesos(p.precio)}</span> <small>por día</small></span>`;
+  const muestra = recorte ? `<div class="recorte ${recorte.clase}"><img src="fotos/${recorte.foto}" alt="${recorte.alt}"></div>` : "";
+  return `<article class="${p.combo ? "combo c" + (i % 3) : ""}">
+  ${p.combo ? `<div class="muestra">${imagen(p)}${muestra}${precio}</div>` : imagen(p)}
   ${DEV ? `<p><small>${/^https:/.test(p.foto) ? "Usa un enlace: vaciá la celda foto para usar un archivo" : "fotos/" + esc(archivo(p))}</small></p><input type="file" accept="image/*" data-foto="${i}" style="max-width:100%">` : ""}
-  <h3>${esc(p.nombre)}</h3><p>${esc(p.combo ? "Incluye " + p.incluye : p.descripcion)}</p>
+  <h3>${nombre}</h3><p>${esc(p.combo ? "Incluye " + p.incluye : p.descripcion)}</p>
   ${p.combo ? `<p>${p.envio ? "Envío incluido: " + esc(p.envio) + " de Circunvalación" : "Envío aparte"}</p>` : `<p>${esc(p.categoria)}, tarifa ${esc(p.tipo)}</p>`}
-  <span class="precio">${pesos(p.precio)} por día</span>
+  ${p.combo ? "" : precio}
   <button data-i="${i}" data-d="1" ${p.ok ? "" : "disabled"}>${p.ok ? (p.combo ? "Elegir y armar" : "Agregar") : "No disponible"}</button></article>`;
 }
 function sugerir(P, cant, sel, d, zona, historia, A) {
