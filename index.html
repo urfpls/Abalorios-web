@@ -25,6 +25,19 @@ h2{border-bottom:3px double currentColor;padding-bottom:.2rem}
 .sugerencia{background:var(--mostaza);color:#33261d;padding:.2rem .8rem .8rem;margin-top:.6rem}
 </style>
 <link rel="stylesheet" href="revista.css">
+<style>
+/* Precio siempre abajo, pegado al botón */
+.grilla article:not(.combo) > .precio{margin-top:auto}
+.grilla article:not(.combo) > button{margin-top:0}
+
+/* La ficha flota y se agranda al pasar el cursor */
+#combos article,#objetos article{position:relative;transition:translate .25s ease,scale .25s ease,box-shadow .25s ease}
+@media (hover:hover){
+  #combos article:hover,#objetos article:hover{translate:0 -8px;scale:1.25;z-index:2;box-shadow:0 18px 35px rgba(0,0,0,.35)}
+}
+#barra{z-index:10}
+@media (prefers-reduced-motion:reduce){#combos article,#objetos article{transition:none}}
+</style>
 </head><body>
 <header class="portada">
   <div class="edicion">
